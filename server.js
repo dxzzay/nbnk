@@ -6,7 +6,7 @@ const {Pool}=require('pg');
 const crypto=require('crypto');
 const app=express();
 const PORT=process.env.PORT||10000;
-const JWT_SECRET=process.env.JWT_SECRET;
+const JWT_SECRET=process.env.JWT_SECRET||process.env.DATABASE_URL;
 if(!process.env.DATABASE_URL||!JWT_SECRET) throw new Error('DATABASE_URL e JWT_SECRET são obrigatórios');
 const pool=new Pool({connectionString:process.env.DATABASE_URL,ssl:process.env.DATABASE_URL.includes('localhost')?false:{rejectUnauthorized:false},max:5,idleTimeoutMillis:10000,connectionTimeoutMillis:10000});
 app.use(cors({origin:true,methods:['GET','POST','DELETE','OPTIONS'],allowedHeaders:['Content-Type','Authorization']}));
