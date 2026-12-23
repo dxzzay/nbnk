@@ -1,21 +1,24 @@
-# NBNK — Conta digital demonstrativa
+# recomeça — Conta digital demonstrativa
 
-PWA instalável com interface responsiva e operações totalmente simuladas.
-
-## Acesso de demonstração
-- Usuário: `admin`
-- Senha: `demo1234`
+PWA de demonstração com identidade azul-escuro, ciano e branco.
 
 ## Recursos
-- Visão geral de saldo fictício
-- Simulação de envio e recebimento Pix
-- Extrato local
-- Cartão virtual ilustrativo
-- Perfil e painel para ajuste do saldo demonstrativo
-- Instalação como PWA e cache básico offline
+- Cadastro e login de contas demonstrativas individuais
+- Destinatários Pix fictícios privados por usuário
+- Busca de destinatários por chave de teste
+- Confirmação com PIN de demonstração `0000`
+- Registro de simulações e comprovante sem valor financeiro
+- Notificação no dispositivo quando a permissão estiver ativa
+- Portfólio de serviços
 
-## Importante
-Este projeto é somente uma demonstração visual/funcional. Não é um banco, não se conecta a instituições financeiras, não executa Pix real e não deve receber dados bancários verdadeiros. A autenticação e os dados ficam no navegador (sessionStorage/localStorage), sem segurança de produção ou sincronização entre dispositivos.
+## Segurança e limites
+Este projeto não é uma instituição financeira, não se conecta ao sistema Pix, não movimenta dinheiro real e não emite comprovante bancário. Use somente nomes, instituições e chaves inventados. Chaves aceitas são terminadas em `@recomeca.demo` ou começam com `demo-`. Não insira CPF, telefone, e-mail ou chaves reais.
 
-## Publicação
-O arquivo `render.yaml` configura um novo Static Site na Render, independente de qualquer outro serviço.
+As senhas das contas demo são armazenadas com hash. Cada consulta e gravação de destinatários é filtrada pelo ID autenticado do usuário.
+
+## Infraestrutura de demonstração
+- Front-end: Render Static Site.
+- API: Render Web Service gratuito.
+- Banco: Render PostgreSQL gratuito.
+
+**Atenção:** o PostgreSQL gratuito criado para esta demonstração expira em 30 dias (22/01/2027). Os dados podem ser perdidos ao expirar ou suspender o banco. O serviço gratuito também pode dormir após inatividade.
